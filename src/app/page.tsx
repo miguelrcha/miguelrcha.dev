@@ -1,96 +1,31 @@
-import { Globe, Mail } from "lucide-react";
+import { Globe } from "lucide-react";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
-import Image from "next/image";
-import { ActivitySection, DiscordOnlineDot } from "@/components/activity-section";
+import { ROADMAPS } from "@/lib/roadmaps";
+import { ActivitySection, DiscordOnlineDot, OnlineDot } from "@/components/activity-section";
 import { DISCORD_USER_ID } from "@/lib/discord";
+import { PERSON } from "@/lib/person";
 import { CommandMenu } from "@/components/command-menu";
 import { CompanyHoverCard } from "@/components/company-hover-card";
 
-// ── Brand SVG icons ───────────────────────────────────────────────────────────
-function GithubIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.796 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
-}
-
-function FolioIcon({ size = 14 }: { size?: number }) {
-  return (
-    <Image
-      src="/folio.png"
-      alt="Folio"
-      width={size}
-      height={size}
-    />
-  );
-}
-
-function InstagramIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
-    </svg>
-  );
-}
-
-function YoutubeIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  );
-}
-
 // ── Data ──────────────────────────────────────────────────────────────────────
-
-const PERSON = {
-  name: "Miguel Rocha Xavier",
-  title: "Intern Software Engineer",
-  location: "Brazil",
-  avatar: "https://github.com/miguelrcha.png", 
-  social: [
-    { label: "Email", href: "mailto:contact.miguellrochaxavier@gmail.com", icon: <Mail size={16} /> },
-    { label: "GitHub", href: "https://github.com/miguelrcha", icon: <GithubIcon size={16} /> },
-    { label: "LinkedIn", href: "https://linkedin.com/in/miguelrochaxavier", icon: <LinkedinIcon size={16} /> },
-    { label: "X", href: "https://x.com/miguel_rcha", icon: <XIcon size={16} /> },
-    { label: "Youtube", href: "https://www.youtube.com/@miguelrcha", icon: <YoutubeIcon size={16} /> },
-    { label: "Folio", href: "https://meufolio.dev/miguelrcha", icon: <FolioIcon size={26} /> },
-  ],
-};
 
 const WORK_EXPERIENCE = [
   {
     company: "ArcelorMittal Brasil",
     companyUrl: "https://brasil.arcelormittal.com/",
-    role: "Software Developer",
+    role: "Software Developer Intern",
     period: "Jun 2025 - Present",
-    tags: ["Remote", "Intern", "Power Platform"],
+    tags: ["Remote", "Power Platform", "SAP"],
     bullets: [
-      "Worked on a STEM scholarship program focused on process transformation and the creation of digital solutions that drive operational efficiency and data-driven decision-making.",
-      "With a strong focus on System Development, I design and build scalable applications using Power Platform, developing advanced dashboards and automated workflows to ensure productivity, reduce rework, and optimize user experience.",
+      "Development of enterprise software solutions using Microsoft Power Platform.",
+      "Workflow automation and process digitalization.",
+      "Collaboration with business stakeholders to translate requirements into software solutions.",
+      "End-to-end implementation and continuous improvement of solutions in a real-world enterprise environment.",
+      "Azure DevOps.",
+      "Agile methodologies Scrum and Kanban.",
     ],
-  },
-  {
-    company: "Freelancer",
-    companyUrl: "https://rchlabs.vercel.app/",
-    role: "Software Engineer",
-    period: "May 2025 - Present",
-    tags: ["Remote", "React", "Typescript", "Node.js"],
-    bullets: [
-      "Pawoutlove: Built a fully functional Orlando e-commerce system tailored to the jewlery market.",
-      "Quadrum Esquadrias: Built a clean landing page with Typescript/React ",
-    ],
-  },
+  }
 
 ];
 
@@ -269,6 +204,11 @@ export default function Home() {
             <p className="font-mono text-sm text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>
               Graduated as a Systems Development Technician and currently pursuing a degree in Software Engineering, focused on Java, Spring Boot, Swift and Applied AI Engineer. Interested in building scalable software solutions and intelligent applications. Experienced in software development, process automation and solving real-world business challenges.
             </p>
+            <ul className="list-inside list-disc space-y-1 font-mono text-sm text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>
+              <li>Building the backend, frontend, and infrastructure with a focus on scalability, reliability, and performance.</li>
+              <li>Implementing CI/CD pipelines to automate application deployment and streamline development workflows.</li>
+              <li>Growing as an AI Engineer and Forward Deployed Engineer, building LLM-powered applications and AI agents, and working closely with stakeholders to deploy them into real business workflows.</li>
+            </ul>
           </section>
 
           {/* ── Work Experience ── */}
@@ -289,7 +229,7 @@ export default function Home() {
                     </div>
                     <h4 className="font-mono text-sm font-semibold leading-none print:text-[12px]">{job.role}</h4>
                   </div>
-                  <div className="mt-2 text-xs font-medium print:mt-1 print:text-[10px] text-pretty" style={{ color: "hsl(var(--foreground))" }}>
+                  <div className="mt-2 text-xs font-[450] print:mt-1 print:text-[10px] text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>
                     <ul className="list-inside list-disc space-y-1">
                       {job.bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}
                     </ul>
@@ -323,7 +263,7 @@ export default function Home() {
                     <h4 className="font-mono text-sm font-semibold leading-none print:text-[12px]">{education.role}</h4>
                   </div>
                   {education.bullets.filter((bullet) => bullet.trim().length > 0).length > 0 && (
-                    <div className="mt-2 text-xs font-medium print:mt-1 print:text-[10px] text-pretty" style={{ color: "hsl(var(--foreground))" }}>
+                    <div className="mt-2 text-xs font-[450] print:mt-1 print:text-[10px] text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>
                       <ul className="list-inside list-disc space-y-1">
                         {education.bullets
                           .filter((bullet) => bullet.trim().length > 0)
@@ -373,33 +313,6 @@ export default function Home() {
             </ul>
           </section>
 
-          {/* ── Blog ── */}
-          <section className="flex min-h-0 flex-col gap-y-3 print:gap-y-1">
-            <h2 className="text-xl font-bold">Blog</h2>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {blogPosts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className="hover:no-underline" style={{ textDecoration: "none", color: "inherit" }}>
-                  <div
-                    className="rounded-lg border flex h-full flex-col overflow-hidden p-3 transition-colors hover:bg-accent"
-                    style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))" }}
-                    role="article"
-                  >
-                    <div className="flex flex-col space-y-1">
-                      <h3 className="font-semibold tracking-tight text-base">{post.title}</h3>
-                      <p className="font-mono text-xs text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>{post.description}</p>
-                    </div>
-                    <div className="mt-auto pt-3 flex items-end justify-between gap-2">
-                      <ul className="flex list-none flex-wrap gap-1 p-0">
-                        {post.tags.map((tag) => <li key={tag}><SecondaryBadge>{tag}</SecondaryBadge></li>)}
-                      </ul>
-                      <span className="font-mono text-xs tabular-nums shrink-0" style={{ color: "hsl(var(--muted-foreground))" }}>{post.date}</span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-
           {/* ── Certifications ── */}
           <section id="certifications" className="flex min-h-0 flex-col gap-y-3 print:gap-y-1">
             <h2 className="text-xl font-bold">Certifications</h2>
@@ -435,6 +348,63 @@ export default function Home() {
                   <div key={cert.title}>{card}</div>
                 );
               })}
+            </div>
+          </section>
+
+          {/* ── Blog ── */}
+          <section className="flex min-h-0 flex-col gap-y-3 print:gap-y-1">
+            <h2 className="text-xl font-bold">Blog</h2>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {blogPosts.map((post) => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="hover:no-underline" style={{ textDecoration: "none", color: "inherit" }}>
+                  <div
+                    className="rounded-lg border flex h-full flex-col overflow-hidden p-3 transition-colors hover:bg-accent"
+                    style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))" }}
+                    role="article"
+                  >
+                    <div className="flex flex-col space-y-1">
+                      <div className="flex items-center gap-x-2">
+                        <h3 className="font-semibold tracking-tight text-base">{post.title}</h3>
+                        <OnlineDot className="h-1.5 w-1.5" />
+                      </div>
+                      <p className="font-mono text-xs text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>{post.description}</p>
+                    </div>
+                    <div className="mt-auto pt-3 flex items-end justify-between gap-2">
+                      <ul className="flex list-none flex-wrap gap-1 p-0">
+                        {post.tags.map((tag) => <li key={tag}><SecondaryBadge>{tag}</SecondaryBadge></li>)}
+                      </ul>
+                      <span className="font-mono text-xs tabular-nums shrink-0" style={{ color: "hsl(var(--muted-foreground))" }}>{post.date}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Roadmap ── */}
+          <section id="roadmap" className="flex min-h-0 flex-col gap-y-3 print:gap-y-1">
+            <h2 className="text-xl font-bold">Roadmap</h2>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {ROADMAPS.map((item) => (
+                <Link key={item.slug} href={`/roadmap/${item.slug}`} className="hover:no-underline" style={{ textDecoration: "none", color: "inherit" }}>
+                <div
+                  className="rounded-lg border flex h-full flex-col overflow-hidden p-3 transition-colors hover:bg-accent"
+                  style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))" }}
+                  role="article"
+                >
+                  <div className="flex flex-col space-y-1">
+                    <h3 className="font-semibold tracking-tight text-base">{item.title}</h3>
+                    <p className="font-mono text-xs text-pretty" style={{ color: "hsl(var(--foreground) / 0.8)" }}>{item.description}</p>
+                  </div>
+                  <div className="mt-auto pt-3 flex items-end justify-between gap-2">
+                    <ul className="flex list-none flex-wrap gap-1 p-0">
+                      {item.tags.map((tag) => <li key={tag}><SecondaryBadge>{tag}</SecondaryBadge></li>)}
+                    </ul>
+                    <span className="font-mono text-xs shrink-0" style={{ color: "hsl(var(--muted-foreground))" }}>{item.status}</span>
+                  </div>
+                </div>
+                </Link>
+              ))}
             </div>
           </section>
 

@@ -215,11 +215,11 @@ function ActivityCardImage({ image, alt }: { image?: string; alt: string }) {
   return <img src={image} alt={alt} className="aspect-square h-14 shrink-0 rounded-md object-cover" />;
 }
 
-function OnlineDot() {
+export function OnlineDot({ className = "h-2.5 w-2.5" }: { className?: string }) {
   return (
-    <span className="relative inline-flex h-2.5 w-2.5 shrink-0" title="Online" aria-label="Online">
+    <span className={`relative inline-flex shrink-0 ${className}`} title="Online" aria-label="Online">
       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+      <span className="relative inline-flex h-full w-full rounded-full bg-green-500" />
     </span>
   );
 }

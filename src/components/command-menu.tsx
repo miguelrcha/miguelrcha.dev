@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Award, Command, Printer, Search, X } from "lucide-react";
+import { Activity, Award, Brain, Command, Printer, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type SocialLink = { label: string; href: string; icon: React.ReactNode };
@@ -182,6 +182,7 @@ export function CommandMenu({ socialLinks }: { socialLinks: SocialLink[] }) {
     { id: "print", label: "Print", icon: <Printer size={16} />, onSelect: () => window.print() },
     { id: "certifications", label: "Certifications", icon: <Award size={16} />, onSelect: () => scrollToSection("certifications") },
     { id: "activity", label: "Activity", icon: <Activity size={16} />, onSelect: () => scrollToSection("activity") },
+    { id: "roadmap", label: "Roadmap", icon: <Brain size={16} />, onSelect: () => scrollToSection("roadmap") },
   ];
 
   const links: CommandItem[] = socialLinks.map((s) => ({
